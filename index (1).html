@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Yalson Store — loja online de vários produtos.">
+<title>Yalson Store | Loja Online</title>
+<style>
+:root{--gold:#d6ad45;--black:#101010;--cream:#f7f5ef;--muted:#6b6b6b}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--cream);color:#171717}
+header{background:#101010;color:white;padding:18px 5%;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font-size:25px;font-weight:800;letter-spacing:.4px}.brand span{color:var(--gold)}
+header small{display:block;color:#ccc;font-size:12px;margin-top:4px}
+nav{display:flex;gap:18px;flex-wrap:wrap}nav a{color:white;text-decoration:none;font-size:14px}
+.hero{padding:54px 6%;background:linear-gradient(115deg,#171717 0%,#28231a 65%,#59451c 100%);color:white}
+.hero h1{font-size:clamp(32px,6vw,54px);margin:0 0 12px;max-width:700px}.hero h1 span{color:var(--gold)}
+.hero p{color:#e5e1d7;max-width:580px;line-height:1.6}.cta{display:inline-block;background:var(--gold);color:#111;text-decoration:none;padding:13px 20px;border-radius:7px;font-weight:bold;margin-top:10px}
+.wrap{max-width:1150px;margin:auto;padding:28px 5%}
+.tools{display:flex;gap:12px;flex-wrap:wrap;margin:8px 0 22px}
+input,select,textarea{font:inherit;padding:12px;border:1px solid #d4d0c6;border-radius:7px;background:white}
+#search{flex:1;min-width:190px}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.filters button,.secondary{border:1px solid #c9c1ae;background:white;padding:9px 13px;border-radius:20px;cursor:pointer}
+.filters button.active{background:#171717;color:white;border-color:#171717}
+h2{margin:12px 0 8px}.sub{color:var(--muted);margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:17px}
+.card{background:white;border:1px solid #e7e2d8;border-radius:12px;overflow:hidden;box-shadow:0 4px 14px #00000008}
+.photo{height:145px;background:linear-gradient(135deg,#ded8ca,#b9ad91);display:flex;align-items:center;justify-content:center;font-size:46px}
+.info{padding:15px}.tag{font-size:11px;color:#80631e;text-transform:uppercase;font-weight:bold;letter-spacing:.7px}
+.info h3{margin:8px 0}.price{font-weight:bold;font-size:18px;margin:9px 0;color:#171717}
+.info button,.darkbtn{background:#171717;color:white;border:0;border-radius:7px;padding:11px 14px;cursor:pointer;width:100%;font-weight:bold}
+.panel{background:white;border:1px solid #e7e2d8;border-radius:12px;padding:22px;margin-top:30px}
+.panel p{line-height:1.6;color:#555}.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.formgrid input,.formgrid textarea{width:100%}.formgrid textarea{grid-column:1/-1;min-height:90px}
+footer{background:#101010;color:#ddd;text-align:center;padding:24px 5%;margin-top:40px;font-size:13px}
+.notice{font-size:12px;color:#777;margin-top:12px}
+.cartline{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #eee}
+@media(max-width:600px){header{align-items:flex-start}.hero{padding:40px 5%}.wrap{padding:22px 4%}}
+</style>
+</head>
+<body>
+<header>
+  <div><div class="brand">YALSON <span>STORE</span></div><small>Uma loja online para todos os produtos</small></div>
+  <nav><a href="#produtos">Produtos</a><a href="#vender">Vender connosco</a><a href="#comissao">Comissão</a><a href="#area-vendedor">Área do vendedor</a><a href="#contacto">Contacto</a></nav>
+</header>
+<section class="hero">
+  <h1>Encontra tudo num só lugar na <span>Yalson Store</span>.</h1>
+  <p>Descobre produtos de várias categorias, fala diretamente connosco para encomendar e, se és vendedor, apresenta os teus produtos para vender na nossa loja.</p>
+  <a class="cta" href="#produtos">Ver produtos</a>
+</section>
+<main class="wrap">
+  <section id="produtos">
+    <h2>Produtos em destaque</h2>
+    <p class="sub">Os cartões abaixo são exemplos. Substitui-os pelos teus produtos, fotografias e preços reais.</p>
+    <div class="tools"><input id="search" placeholder="Pesquisar produto..." aria-label="Pesquisar produto"><select id="sort" aria-label="Ordenar produtos"><option value="default">Ordenar por</option><option value="low">Menor preço</option><option value="high">Maior preço</option></select></div>
+    <div class="filters" id="filters">
+      <button class="active" data-cat="Todos">Todos</button><button data-cat="Telefones">Telefones</button><button data-cat="Acessórios">Acessórios</button><button data-cat="Moda">Moda</button><button data-cat="Casa">Casa</button><button data-cat="Outros">Outros</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="panel" id="comissao">
+    <h2>Comissão da Yalson Store</h2>
+    <p>Por cada venda concluída, a loja cobra <strong>15% do valor da venda</strong>. O vendedor fica com 85%. A comissão é calculada sobre o valor do produto, antes de eventuais custos de entrega, salvo acordo diferente.</p>
+    <div class="formgrid">
+      <input id="saleAmount" type="number" min="0" step="1" placeholder="Valor da venda em Kz" aria-label="Valor da venda em Kz">
+      <input id="feeAmount" readonly placeholder="Comissão da loja (15%)" aria-label="Comissão da loja">
+      <input id="sellerAmount" readonly placeholder="Valor do vendedor (85%)" aria-label="Valor do vendedor">
+    </div>
+    <p class="notice" id="feeNote">Exemplo: numa venda de 10.000 Kz, a comissão é 1.500 Kz e o vendedor recebe 8.500 Kz, antes de outros custos acordados.</p>
+  </section>
+
+  <section class="panel" id="vender">
+    <h2>Queres vender na Yalson Store?</h2>
+    <p>A Yalson Store também pode divulgar produtos de outros vendedores. Envia os teus dados e a descrição do produto pelo WhatsApp. A publicação só será feita depois de confirmarmos as informações e combinarmos as condições. Ao vender pela loja, aceitas a comissão de 15% por cada venda concluída.</p>
+    <div class="formgrid">
+      <input id="sellerName" placeholder="O teu nome">
+      <input id="sellerProduct" placeholder="Produto que queres vender">
+      <input id="sellerPrice" placeholder="Preço em Kz">
+      <input id="sellerLocation" placeholder="Localização">
+      <textarea id="sellerDetails" placeholder="Descrição do produto e informação de entrega"></textarea>
+    </div>
+    <button class="darkbtn" style="margin-top:12px" onclick="sendSeller()">Enviar proposta pelo WhatsApp</button>
+    <div class="notice">A loja neste ficheiro é uma versão inicial. As propostas são enviadas por WhatsApp; ainda não existe painel automático de vendedores, registo de encomendas ou cobrança automática da comissão. A comissão de 15% deve ser conferida e paga após cada venda concluída, conforme acordo com o vendedor.</div>
+  </section>
+
+
+  <section class="panel" id="area-vendedor">
+    <h2>Área do vendedor</h2>
+    <p>Esta é uma demonstração inicial para organizar vendedores e produtos neste navegador.</p>
+    <div class="filters">
+      <button class="active" type="button" id="showRegister">Criar registo</button>
+      <button type="button" id="showLogin">Entrar</button>
+      <button type="button" id="showDashboard">Meu painel</button>
+    </div>
+    <div id="registerPanel">
+      <h3>Criar registo de vendedor</h3>
+      <div class="formgrid">
+        <input id="regName" placeholder="Nome do vendedor">
+        <input id="regPhone" placeholder="Número de telefone">
+        <input id="regPassword" type="password" placeholder="Palavra-passe (apenas demonstração)">
+      </div>
+      <button class="darkbtn" style="margin-top:12px" type="button" onclick="registerSeller()">Criar registo de demonstração</button>
+    </div>
+    <div id="loginPanel" hidden>
+      <h3>Entrar no painel</h3>
+      <div class="formgrid">
+        <input id="loginPhone" placeholder="Número de telefone">
+        <input id="loginPassword" type="password" placeholder="Palavra-passe">
+      </div>
+      <button class="darkbtn" style="margin-top:12px" type="button" onclick="loginSeller()">Entrar na demonstração</button>
+    </div>
+    <div id="dashboardPanel" hidden>
+      <h3 id="dashboardWelcome">Painel do vendedor</h3>
+      <p id="dashboardStatus">Regista-te para começares a apresentar produtos.</p>
+      <h3>Publicar um produto</h3>
+      <div class="formgrid">
+        <input id="newProductName" placeholder="Nome do produto">
+        <input id="newProductPrice" type="number" min="1" placeholder="Preço em Kz">
+        <select id="newProductCategory">
+          <option>Telefones</option><option>Acessórios</option><option>Moda</option><option>Casa</option><option>Outros</option>
+        </select>
+        <input id="newProductDescription" placeholder="Descrição do produto">
+      </div>
+      <button class="darkbtn" style="margin-top:12px" type="button" onclick="publishSellerProduct()">Adicionar produto à demonstração</button>
+      <h3 style="margin-top:22px">Registar venda concluída (demonstração)</h3>
+      <div class="formgrid">
+        <input id="saleProductName" placeholder="Produto vendido">
+        <input id="saleProductValue" type="number" min="1" placeholder="Valor da venda em Kz">
+      </div>
+      <button class="secondary" style="margin-top:10px" type="button" onclick="recordSellerSale()">Registar venda de teste</button>
+      <h3 style="margin-top:22px">Os meus produtos</h3>
+      <div id="sellerProducts"><p class="sub">Ainda não publicaste produtos nesta demonstração.</p></div>
+      <h3 style="margin-top:22px">Minhas comissões</h3>
+      <p class="sub">A comissão é de 15% por venda concluída. Paga manualmente pelo Multicaixa Express para o número 938 489 093 e envia o comprovativo ao administrador da loja.</p>
+      <div id="sellerCommissions"><p class="sub">Ainda não há vendas registadas.</p></div>
+    </div>
+    <p class="notice">Aviso importante: esta versão é apenas um protótipo local. Não guarda palavras-passe, não cria contas reais na internet e os produtos ficam apenas neste navegador/dispositivo. Para lançar uma plataforma segura com contas individuais, publicação pública, encomendas e cobrança da comissão de 15%, será necessário alojamento, base de dados, autenticação segura e integração de pagamentos.</p>
+  </section>
+
+  <section class="panel" id="contacto">
+    <h2>Encomendas e contacto</h2>
+    <p>Para comprar, tirar dúvidas ou combinar a entrega, fala connosco pelo WhatsApp.</p>
+    <a class="cta" href="https://wa.me/244955995866" target="_blank" rel="noopener">Falar com Yalson Store</a>
+  </section>
+</main>
+<footer>© <span id="year"></span> Yalson Store · Loja online em Angola</footer>
+<script>
+const WHATSAPP='244955995866';
+const products=[
+ {name:'Telemóvel usado',cat:'Telefones',price:0,icon:'📱',desc:'Exemplo — acrescenta modelo e estado.'},
+ {name:'Carregador',cat:'Acessórios',price:0,icon:'🔌',desc:'Exemplo — acrescenta marca e potência.'},
+ {name:'Auriculares',cat:'Acessórios',price:0,icon:'🎧',desc:'Exemplo — acrescenta tipo e características.'},
+ {name:'Camisola',cat:'Moda',price:0,icon:'👕',desc:'Exemplo — acrescenta tamanhos e cores.'},
+ {name:'Artigo para casa',cat:'Casa',price:0,icon:'🏠',desc:'Exemplo — acrescenta detalhes do artigo.'},
+ {name:'Outro produto',cat:'Outros',price:0,icon:'🛍️',desc:'Exemplo — apresenta aqui outro produto.'}
+];
+let category='Todos';
+const grid=document.getElementById('grid');
+function render(){
+ let list=products.filter(p=>(category==='Todos'||p.cat===category)&&p.name.toLowerCase().includes(document.getElementById('search').value.toLowerCase()));
+ const sort=document.getElementById('sort').value;
+ if(sort==='low')list.sort((a,b)=>a.price-b.price);if(sort==='high')list.sort((a,b)=>b.price-a.price);
+ grid.innerHTML=list.map(p=>`<article class="card"><div class="photo">${p.icon}</div><div class="info"><div class="tag">${p.cat}</div><h3>${p.name}</h3><p class="sub">${p.desc}</p><div class="price">${p.price>0?p.price.toLocaleString('pt-PT')+' Kz':'Preço por confirmar'}</div><button onclick="order('${p.name.replace(/'/g,"\\'")}')">Pedir pelo WhatsApp</button></div></article>`).join('')||'<p>Nenhum produto encontrado.</p>';
+}
+function order(name){window.open('https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent('Olá, Yalson Store. Tenho interesse em: '+name+'. Podem enviar-me mais informações?'),'_blank')}
+function sendSeller(){
+ const n=document.getElementById('sellerName').value.trim(),p=document.getElementById('sellerProduct').value.trim();
+ if(!n||!p){alert('Preenche pelo menos o teu nome e o produto.');return}
+ const msg=`Olá, Yalson Store! Quero apresentar um produto para vender na loja.\nNome: ${n}\nProduto: ${p}\nPreço: ${document.getElementById('sellerPrice').value}\nLocalização: ${document.getElementById('sellerLocation').value}\nDetalhes: ${document.getElementById('sellerDetails').value}`;
+ window.open('https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(msg),'_blank');
+}
+document.getElementById('search').addEventListener('input',render);
+document.getElementById('sort').addEventListener('change',render);
+document.getElementById('filters').addEventListener('click',e=>{if(e.target.matches('button')){category=e.target.dataset.cat;document.querySelectorAll('#filters button').forEach(b=>b.classList.toggle('active',b===e.target));render()}});
+document.getElementById('saleAmount').addEventListener('input',()=>{
+ const amount=Math.max(0,Number(document.getElementById('saleAmount').value)||0);
+ document.getElementById('feeAmount').value=amount?Math.round(amount*.15).toLocaleString('pt-PT')+' Kz':'';
+ document.getElementById('sellerAmount').value=amount?Math.round(amount*.85).toLocaleString('pt-PT')+' Kz':'';
+});
+
+let demoSeller = JSON.parse(localStorage.getItem('ys_demo_seller')||'null');
+let demoProducts = JSON.parse(localStorage.getItem('ys_demo_products')||'[]');
+let demoSales = JSON.parse(localStorage.getItem('ys_demo_sales')||'[]');
+function switchVendorPanel(which){
+ ['registerPanel','loginPanel','dashboardPanel'].forEach(id=>document.getElementById(id).hidden=true);
+ document.getElementById(which+'Panel').hidden=false;
+}
+document.getElementById('showRegister').addEventListener('click',()=>switchVendorPanel('register'));
+document.getElementById('showLogin').addEventListener('click',()=>switchVendorPanel('login'));
+document.getElementById('showDashboard').addEventListener('click',()=>{switchVendorPanel('dashboard');refreshSellerPanel()});
+function registerSeller(){
+ const name=document.getElementById('regName').value.trim(), phone=document.getElementById('regPhone').value.trim(), pass=document.getElementById('regPassword').value;
+ if(!name||!phone||!pass){alert('Preenche o nome, telefone e palavra-passe para testar o registo.');return}
+ demoSeller={name,phone};
+ localStorage.setItem('ys_demo_seller',JSON.stringify(demoSeller));
+ document.getElementById('regPassword').value='';
+ alert('Registo de demonstração criado neste navegador. A palavra-passe não foi guardada.');
+ switchVendorPanel('dashboard');refreshSellerPanel();
+}
+function loginSeller(){
+ const phone=document.getElementById('loginPhone').value.trim();
+ if(!demoSeller||phone!==demoSeller.phone){alert('Não foi encontrado um registo de demonstração com esse telefone neste navegador.');return}
+ document.getElementById('loginPassword').value='';
+ alert('Entrada de demonstração. Não existe autenticação real nesta versão.');
+ switchVendorPanel('dashboard');refreshSellerPanel();
+}
+function publishSellerProduct(){
+ if(!demoSeller){alert('Cria primeiro um registo de demonstração.');switchVendorPanel('register');return}
+ const name=document.getElementById('newProductName').value.trim(), price=Number(document.getElementById('newProductPrice').value);
+ if(!name||!price||price<1){alert('Indica o nome do produto e um preço válido.');return}
+ demoProducts.push({name,price,category:document.getElementById('newProductCategory').value,description:document.getElementById('newProductDescription').value.trim(),seller:demoSeller.name});
+ localStorage.setItem('ys_demo_products',JSON.stringify(demoProducts));
+ ['newProductName','newProductPrice','newProductDescription'].forEach(id=>document.getElementById(id).value='');
+ refreshSellerPanel();
+ alert('Produto adicionado à lista de demonstração deste navegador.');
+}
+function recordSellerSale(){
+ if(!demoSeller){alert('Cria primeiro um registo de demonstração.');return}
+ const product=document.getElementById('saleProductName').value.trim();
+ const amount=Number(document.getElementById('saleProductValue').value);
+ if(!product||!amount||amount<1){alert('Indica o produto e um valor de venda válido.');return}
+ demoSales.push({seller:demoSeller.name,product,amount,fee:Math.round(amount*.15),status:'Por pagar'});
+ localStorage.setItem('ys_demo_sales',JSON.stringify(demoSales));
+ document.getElementById('saleProductName').value='';
+ document.getElementById('saleProductValue').value='';
+ refreshSellerPanel();
+ alert('Venda de teste registada. A comissão ainda não está paga nem confirmada.');
+}
+function refreshSellerPanel(){
+ document.getElementById('dashboardWelcome').textContent=demoSeller?'Olá, '+demoSeller.name:'Painel do vendedor';
+ document.getElementById('dashboardStatus').textContent=demoSeller?'Telefone de demonstração: '+demoSeller.phone:'Ainda não existe vendedor registado neste navegador.';
+ const mine=demoSeller?demoProducts.filter(p=>p.seller===demoSeller.name):[];
+ document.getElementById('sellerProducts').innerHTML=mine.length?mine.map(p=>`<div class="cartline"><span><strong>${p.name}</strong><br><small>${p.category} · ${p.price.toLocaleString('pt-PT')} Kz</small></span><span>Comissão estimada: ${(p.price*.15).toLocaleString('pt-PT')} Kz</span></div>`).join(''):'<p class="sub">Ainda não publicaste produtos nesta demonstração.</p>';
+ const sales=demoSeller?demoSales.filter(s=>s.seller===demoSeller.name):[];
+ document.getElementById('sellerCommissions').innerHTML=sales.length?sales.map(s=>`<div class="cartline"><span><strong>${s.product}</strong><br><small>Venda: ${s.amount.toLocaleString('pt-PT')} Kz · Comissão 15%: ${s.fee.toLocaleString('pt-PT')} Kz</small></span><span>${s.status}</span></div>`).join(''):'<p class="sub">Ainda não há vendas registadas.</p>';
+}
+refreshSellerPanel();
+
+document.getElementById('year').textContent=new Date().getFullYear();render();
+</script>
+</body>
+</html>
